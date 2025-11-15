@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta tags for character encoding and responsive viewport -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SkillCart - Learn & Teach Skills</title>
+    <!-- External CSS and font imports -->
+    <link rel="stylesheet" href="styles.css">
+    <style>
+      /* Keep your small-screen logo override but fix extra braces */
+      @media screen and (max-width: 400px) {
+         .logo {
+          margin-left: 0px;
+          margin-right: 45px;
+          font-family: 'Exo 2', sans-serif;
+          font-weight: bold;
+          color: #333;
+          transition: color 0.3s ease, transform 0.3s ease;
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          text-decoration: none;
+          cursor: pointer;
+          font-size: 2rem;
+        }
+         
+      .navbar a.logo {
+       font-size: 1.5em;
+       font-weight: bold;
+       color: #fff;
+       display: flex;
+       align-items: center;
+       gap: 0px;
+      }  
+     }
+    </style>
+
+</head>
+<body>
+    <!-- Navigation bar (kept exactly the same) -->
+    <nav class="navbar">
+        <a href="index.html" class="logo"><img class="lo" src="logo.png" height="50px" width="50px" alt="SkillCart logo"><h2>SkillCart</h2></a>
+        <ul class="nav-links">
+            <li><h2><a href="signup.php">Register</a></h2></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section (kept exactly the same) -->
+    <section class="hero">
+        <h1>Welcome to SkillCart</h1>
+        <p>Teach - Learn - Grow</p><br><br>
+        <p><a href="signin.php" style="border: 1; border-radius: 48%; color: white; background-color: #0d1b2a; text-decoration: none;">&nbsp;&nbsp;&nbsp;&nbsp;Sign In&nbsp;&nbsp;&nbsp;&nbsp;</a></p>
+    </section>
+
+    <!-- Updated Services Section: describes the request/accept/reject flow and core services -->
+    <section class="services">
+        <div class="service-card">
+            <h3>Connect: Send a Request</h3>
+            <p>Search by skill, location, or name and send a connection request to start learning or teaching. Each request includes a short message and the mode ("Learn" or "Teach").</p>
+        </div>
+        <div class="service-card">
+            <h3>Decide: Accept or Reject</h3>
+            <p>Receivers review requests and either accept or reject — you stay in control. The recipient may reply to your request with a brief note.</p>
+        </div>
+        <div class="service-card">
+            <h3>Schedule & Learn</h3>
+            <p>When a request is accepted, use SkillCart to schedule one-on-one sessions (online or offline), share resources, or set up recurring classes.</p>
+        </div>
+    </section>
+
+    <!-- Updated Features Section with clear bullets about the request workflow and trust -->
+    <section class="features">
+        <h2>Why SkillCart?</h2>
+        <p>✔ Simple request system — send, accept, reject, and connect.</p>
+        <p>✔ Flexible: online lessons, in-person meetups, and group workshops.</p>
+        <p>✔ Privacy-first — contact exchange happens only after a request is accepted.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 SkillCart. All Rights Reserved.</p>
+    </footer>
+
+<script>
+  (function(){
+    const nav = document.querySelector('.navbar');
+    const toggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    if(!nav || !toggle || !navLinks) return;
+
+    function openNav() {
+      nav.classList.add('open');
+      toggle.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('nav-open'); // prevent scroll on small screens
+    }
+    function closeNav() {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('nav-open');
+    }
+
+    toggle.addEventListener('click', function(e){
+      if(nav.classList.contains('open')) closeNav();
+      else openNav();
+    });
+
+    // close when clicking outside the panel (on small screens)
+    document.addEventListener('click', function(e){
+      if(!nav.classList.contains('open')) return;
+      const inside = nav.contains(e.target);
+      if(!inside) closeNav();
+    });
+
+    // close on Escape
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape') closeNav();
+    });
+
+    // ensure nav closes on window resize if bigger than mobile
+    window.addEventListener('resize', function(){
+      if(window.innerWidth > 900) closeNav();
+    });
+
+  })();
+</script>
+
+</body>
+</html>
